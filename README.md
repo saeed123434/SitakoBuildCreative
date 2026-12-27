@@ -1,50 +1,58 @@
-# SitakoBuildCreative
+<div dir="rtl">
 
-> Building-only Custom Creative mode for Paper 1.20.1 with SQLite inventory separation, zero-drop block ledger, and anti-abuse protection.
+# SitakoBuildCreative 🇮🇷
 
-**Version:** `1.0.0` · **Platform:** `Paper 1.20+` · **Java:** `17+` · **Source Files:** `9 main / 1 test`
+> حالت کریتیو اختصاصی ساخت‌وساز برای سروایول Paper 1.20.1 با جداسازی اینونتوری در SQLite و دفتر ثبت بلوک بدون دراپ
+
+**نسخه:** `1.0.0` · **پلتفرم:** `Paper 1.20+` · **جاوا:** `17+` · **فایل‌های سورس:** `9 اصلی / 1 تست`
 
 ---
 
-## How It Works
+## نحوه کارکرد پلاگین
 
-Lets trusted builders toggle `/buildcreative` in Survival without risking economy leakage. Entering Creative snapshots and isolates the player's Survival inventory in SQLite, records every placed Creative block in a zero-drop block ledger so breaking them later yields no survival loot, and blocks item drops, container transfers, and illegal block placements.
+به بیلدرها اجازه می‌دهد با `/buildcreative` در سرور سروایول ساخت‌وساز کنند بدون آنکه اقتصاد سرور آسیب ببیند. هنگام ورود به حالت ساخت، اینونتوری سروایول در SQLite ذخیره و ایزوله می‌شود، تمام بلوک‌های گذاشته‌شده در دفترچه بدون-دراپ ثبت می‌شوند تا با کندن آن‌ها آیتمی دراپ نشود و انتقال آیتم به چست‌ها مسدود می‌گردد.
 
-## Key Features
+## ویژگی‌های کلیدی
 
-- Strict SQLite-backed Survival vs Creative inventory separation.
-- Zero-drop Creative block ledger preventing infinite resource farming.
-- Anti-abuse policy engine blocking container access, item drops, and blacklisted items.
+- جداسازی کامل و ایمن اینونتوری سروایول و کریتیو با دیتابیس SQLite.
+- ثبت تمام بلوک‌های کریتیو برای جلوگیری از فارم بی‌نهایت آیتم (Zero-Drop Ledger).
+- محدودسازی دقیق چست‌ها، دراپ آیتم و بلوک‌های غیرمجاز.
 
-## Commands
+## دستورات (Commands)
 
-| Command | Usage | Description |
+| دستور | نحوه استفاده | توضیح |
 | :--- | :--- | :--- |
 | `/buildcreative` | `/buildcreative [survival|creative|grant|revoke|we|forcesurvival|list|info|reload]` | Toggle between Survival and Building-Only Custom Creative, or manage builder grants & WorldEdit |
 
-## Permissions
+## دسترسی‌ها (Permissions)
 
-| Permission Node | Default | Description |
+| نود دسترسی | پیش‌فرض | توضیح |
 | :--- | :---: | :--- |
 | `sitakobuildcreative.use` | `false` | Allows toggling between Survival and Building-Only Custom Creative |
 | `sitakobuildcreative.worldedit` | `false` | Grants safe building-only WorldEdit access while inside Build Creative |
 | `sitakobuildcreative.admin` | `op` | Allows granting, revoking, toggling WorldEdit, inspecting, and managing Build Creative players |
 | `sitakobuildcreative.bypass` | `false` | Optional full bypass of Build Creative restrictions (not recommended for builders) |
 
-## Configuration & Integrations
+## تنظیمات و پیش‌نیازها
 
-- SQLite (`data.db` / WAL mode)
-- `config.yml` sections: `prefix`, `actionbar`, `worldedit`, `session`, `block-ledger`, `blocked-items`, `blocked-item-suffixes`, `blocked-break-blocks`, `blocked-commands`
+- دیتابیس سبک و سریع **SQLite** (حالت WAL)
+- بخش‌های `config.yml`: `prefix`، `actionbar`، `worldedit`، `session`، `block-ledger`، `blocked-items`، `blocked-item-suffixes`، `blocked-break-blocks`، `blocked-commands`
 
-## Build & Installation
+## بیلد و نصب (Build & Install)
+
+</div>
 
 ```bash
 mvn clean package
 ```
 
-1. Copy the compiled JAR from `target/` into your server's `plugins/` folder.
-2. Restart the server to generate default configuration files.
+<div dir="rtl">
+
+1. فایل `.jar` ساخته‌شده را از پوشه `target/` به پوشه `plugins/` سرور خود منتقل کنید.
+2. سرور را ری‌استارت کنید تا فایل‌های تنظیمات پیش‌فرض ساخته شوند.
 
 ---
 
-*Part of the **TakoMC / Sitako** custom Minecraft plugin suite.*
+ساخته‌شده با ❤️ توسط **saeed1234** 🇮🇷 — توسعه‌دهنده پلاگین‌های اختصاصی ماینکرفت (**TakoMC / Sitako**)
+
+</div>
