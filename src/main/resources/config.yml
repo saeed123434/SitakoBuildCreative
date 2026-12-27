@@ -1,0 +1,260 @@
+# SitakoBuildCreative — Building-Only Custom Creative (Paper 1.20.1)
+
+prefix: "<dark_gray>[<gradient:#00E676:#FFD54F><bold>SitakoBuild</bold></gradient><dark_gray>]</dark_gray> "
+
+# Actionbar shown continuously while a player is in Build Creative
+actionbar:
+  enabled: true
+  text: "<gradient:#00E676:#FFD54F><bold>✦ BUILD CREATIVE ✦</bold></gradient> <gray>— Building Only |</gray> <yellow>/gmb</yellow> <gray>to return to Survival</gray>"
+
+# WorldEdit Integration (ONLY active while inside Build Creative — automatically removed in Survival!)
+worldedit:
+  # Master switch: set false (or run /gmb we global off) to disable WorldEdit for all builders
+  enabled: true
+  # Default WorldEdit state when granting a new builder via /gmb grant <player> (can toggle anytime with /gmb we <player> on|off)
+  default-on-grant: false
+  # Safe building-only WorldEdit permissions granted ONLY while the player is inside Build Creative
+  permissions:
+    - worldedit.wand
+    - worldedit.wand.toggle
+    - worldedit.selection.pos
+    - worldedit.selection.hpos
+    - worldedit.selection.expand
+    - worldedit.selection.contract
+    - worldedit.selection.shift
+    - worldedit.selection.outset
+    - worldedit.selection.inset
+    - worldedit.selection.size
+    - worldedit.selection.count
+    - worldedit.selection.distr
+    - worldedit.region.set
+    - worldedit.region.replace
+    - worldedit.region.walls
+    - worldedit.region.faces
+    - worldedit.region.overlay
+    - worldedit.region.center
+    - worldedit.region.naturalize
+    - worldedit.region.smooth
+    - worldedit.region.move
+    - worldedit.region.stack
+    - worldedit.region.line
+    - worldedit.region.curve
+    - worldedit.clipboard.copy
+    - worldedit.clipboard.cut
+    - worldedit.clipboard.paste
+    - worldedit.clipboard.rotate
+    - worldedit.clipboard.flip
+    - worldedit.clipboard.clear
+    - worldedit.history.undo
+    - worldedit.history.redo
+    - worldedit.history.clear
+    - worldedit.generation.cylinder
+    - worldedit.generation.sphere
+    - worldedit.generation.pyramid
+    - worldedit.generation.shape
+    - worldedit.brush.sphere
+    - worldedit.brush.cylinder
+    - worldedit.brush.smooth
+    - worldedit.brush.clipboard
+    - worldedit.brush.options.mask
+    - worldedit.brush.options.material
+    - worldedit.brush.options.range
+    - worldedit.brush.options.size
+    - worldedit.navigation.thru.tool
+    - worldedit.navigation.jumpto.tool
+    - worldedit.navigation.up
+    - worldedit.navigation.ceil
+    - worldedit.navigation.ascend
+    - worldedit.navigation.descend
+    - worldedit.tool.replacer
+    - worldedit.tool.info
+    - worldedit.schematic.list
+    - worldedit.schematic.load
+
+# Safety & Session Behavior
+session:
+  # Automatically return player to Survival and restore their Survival inventory when they disconnect
+  force-survival-on-quit: true
+  # Seconds of fall-damage immunity after switching from Build Creative back to Survival
+  exit-fall-grace-seconds: 5
+  # Clear potion effects when entering & exiting Build Creative
+  clear-effects-on-switch: true
+  # Worlds where Build Creative is allowed (leave empty [] to allow all worlds)
+  allowed-worlds: []
+  # Worlds where Build Creative is explicitly forbidden
+  blocked-worlds:
+    - "world_the_end"
+
+# Zero-Drop Creative Block Ledger
+block-ledger:
+  enabled: true
+  # Prevent pistons from pushing or pulling creative-placed blocks
+  block-pistons-on-creative-blocks: true
+  # Prevent falling blocks (sand/gravel/concrete powder) placed in creative from dropping items
+  block-falling-drops: true
+
+# Strict Item & Block Blacklist (cannot be spawned, held, or placed in Build Creative)
+# Note: Decorative blocks (like Diamond/Gold/Iron/Emerald/Netherite blocks) are allowed by default
+# because the SQLite block ledger guarantees ZERO drops and ZERO XP if anyone breaks them in Survival!
+blocked-items:
+  - BEDROCK
+  - BARRIER
+  - LIGHT
+  - COMMAND_BLOCK
+  - CHAIN_COMMAND_BLOCK
+  - REPEATING_COMMAND_BLOCK
+  - COMMAND_BLOCK_MINECART
+  - STRUCTURE_BLOCK
+  - STRUCTURE_VOID
+  - JIGSAW
+  - DEBUG_STICK
+  - KNOWLEDGE_BOOK
+  - SPAWNER
+  - END_PORTAL_FRAME
+  - REINFORCED_DEEPSLATE
+  - DRAGON_EGG
+  - TNT
+  - TNT_MINECART
+  - END_CRYSTAL
+  - RESPAWN_ANCHOR
+  - BUNDLE
+  - ELYTRA
+  - TOTEM_OF_UNDYING
+  - ENCHANTED_GOLDEN_APPLE
+  - GOLDEN_APPLE
+  - ENCHANTED_BOOK
+  - EXPERIENCE_BOTTLE
+  - ENDER_PEARL
+  - ENDER_EYE
+  - CHORUS_FRUIT
+  - FIREWORK_ROCKET
+  - FIREWORK_STAR
+  - FLINT_AND_STEEL
+  - FIRE_CHARGE
+  - LAVA_BUCKET
+  - WATER_BUCKET
+  - POWDER_SNOW_BUCKET
+  - MILK_BUCKET
+  - AXOLOTL_BUCKET
+  - COD_BUCKET
+  - PUFFERFISH_BUCKET
+  - SALMON_BUCKET
+  - TADPOLE_BUCKET
+  - TROPICAL_FISH_BUCKET
+  - POTION
+  - SPLASH_POTION
+  - LINGERING_POTION
+  - TIPPED_ARROW
+  - SPECTRAL_ARROW
+  - ARROW
+  - BOW
+  - CROSSBOW
+  - TRIDENT
+  - FISHING_ROD
+  - SNOWBALL
+  - EGG
+  - CHEST_MINECART
+  - HOPPER_MINECART
+  - FURNACE_MINECART
+  - MINECART
+  - ARMOR_STAND
+  - ITEM_FRAME
+  - GLOW_ITEM_FRAME
+  - PAINTING
+  - LEAD
+  - NAME_TAG
+  - SADDLE
+  - GOAT_HORN
+  - WRITABLE_BOOK
+  - WRITTEN_BOOK
+  - MAP
+  - FILLED_MAP
+  - SHULKER_BOX
+
+# Suffix/pattern rules also blocked in Build Creative:
+# Any *_SPAWN_EGG, *_SHULKER_BOX, *_CHEST_BOAT, *_CHEST_RAFT
+blocked-item-suffixes:
+  - "_SPAWN_EGG"
+  - "_SHULKER_BOX"
+  - "_CHEST_BOAT"
+  - "_CHEST_RAFT"
+
+# Blocks that cannot be broken while in Build Creative (prevents griefing bedrock floor / portals)
+blocked-break-blocks:
+  - BEDROCK
+  - END_PORTAL_FRAME
+  - END_PORTAL
+  - END_GATEWAY
+  - COMMAND_BLOCK
+  - CHAIN_COMMAND_BLOCK
+  - REPEATING_COMMAND_BLOCK
+  - BARRIER
+  - SPAWNER
+
+# Commands blocked while in Build Creative (base command without leading slash)
+blocked-commands:
+  - ah
+  - auction
+  - auctionhouse
+  - shop
+  - sell
+  - sellall
+  - sellhand
+  - pay
+  - epay
+  - trade
+  - kit
+  - kits
+  - ec
+  - echest
+  - enderchest
+  - pv
+  - playervault
+  - vault
+  - backpack
+  - bp
+  - sf
+  - slimefun
+  - sframe
+  - hat
+  - repair
+  - fix
+  - condense
+  - compact
+  - workbench
+  - craft
+  - anvil
+  - trash
+  - disposal
+  - gift
+  - order
+  - orders
+  - mail
+  - email
+  - duel
+  - bounty
+  - crate
+  - crates
+  - gamble
+  - jobs
+  - quests
+  - skills
+  - store
+  - buy
+  - give
+  - item
+  - i
+  - enchant
+  - xp
+  - exp
+  - sudo
+  - gm
+  - gamemode
+  - gmc
+  - gms
+  - gma
+  - gmsp
+  - creative
+  - survival
+  - spectator
+  - adventure
